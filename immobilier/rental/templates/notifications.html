@@ -1,0 +1,20 @@
+
+{% extends 'base_generic.html' %}
+{% load static%}
+{% block content %}
+<head>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+  <h1>Notifications</h1>
+  <ul>
+    {% for note in notifications %}
+      <li class="{% if not note.is_read %}unread{% endif %}">
+        <a href="{% url 'rental:notifications_details' note.pk %}">
+          {{ note.message|truncatechars:50 }} – {{ note.created }}
+        </a>
+      </li>
+    {% empty %}
+      <li>Aucune notification.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

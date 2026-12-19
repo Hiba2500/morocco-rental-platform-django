@@ -1,0 +1,209 @@
+{% extends "base_generic.html" %}
+{% load static %}
+
+{% block title %}Carte des Annonces - Location Immobilière{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+      crossorigin=""/>
+<style>
+    .map-container {
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+    
+    #map {
+        height: 600px;
+        width: 100%;
+    }
+    
+    .map-info {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+    }
+    
+    .popup-content {
+        min-width: 200px;
+    }
+    
+    .popup-title {
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+    
+    .popup-price {
+        color: #e74c3c;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+    
+    .popup-location {
+        color: #7f8c8d;
+        margin: 5px 0;
+    }
+    
+    .popup-description {
+        color: #34495e;
+        font-size: 0.9em;
+        margin-top: 8px;
+    }
+    
+    .loading-spinner {
+        text-align: center;
+        padding: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="bi bi-geo-alt-fill text-primary"></i> 
+            Annonces sur la carte
+        </h2>
+        
+        <div class="map-info">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">
+                        <strong>{{ annonces_count }}</strong> annonce{{ annonces_count|pluralize }} disponible{{ annonces_count|pluralize }} sur la carte
+                    </p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small class="text-muted">
+                        <i class="bi bi-info-circle"></i> 
+                        Cliquez sur les marqueurs pour plus de détails
+                    </small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="map-container">
+            <div id="loading" class="loading-spinner">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Chargement de la carte...</span>
+                </div>
+                <p class="mt-2">Chargement de la carte...</p>
+            </div>
+            <div id="map" style="display: none;"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Parse the JSON data from Django
+    let annoncesData;
+    try {
+        annoncesData = JSON.parse('{{ annonces_json|escapejs }}');
+        console.log("Annonces data loaded:", annoncesData.length, "annonces");
+    } catch (error) {
+        console.error("Error parsing annonces data:", error);
+        document.getElementById('loading').innerHTML = 
+            '<div class="alert alert-danger">Erreur lors du chargement des données</div>';
+        return;
+    }
+    
+    // Hide loading spinner and show map
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('map').style.display = 'block';
+    
+    // Initialize the map centered on Casablanca
+    const map = L.map('map').setView([33.5731, -7.5898], 11);
+    
+    // Add tile layer
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+    }).addTo(map);
+    
+    // Custom icon for markers (optional)
+    const customIcon = L.divIcon({
+        className: 'custom-marker',
+        html: '<i class="bi bi-house-fill text-primary" style="font-size: 20px;"></i>',
+        iconSize: [25, 25],
+        iconAnchor: [12, 25]
+    });
+    
+    // Add markers for each annonce
+    let bounds = [];
+    
+    annoncesData.forEach(annonce => {
+        if (annonce.latitude && annonce.longitude) {
+            const lat = parseFloat(annonce.latitude);
+            const lng = parseFloat(annonce.longitude);
+            
+            if (!isNaN(lat) && !isNaN(lng)) {
+                bounds.push([lat, lng]);
+                
+                // Create popup content
+                const popupContent = `
+                    <div class="popup-content">
+                        <div class="popup-title">${annonce.titre}</div>
+                        <div class="popup-location">
+                            <i class="bi bi-geo-alt"></i> ${annonce.ville}
+                        </div>
+                        <div class="popup-price">
+                            <i class="bi bi-currency-exchange"></i> ${annonce.prix.toLocaleString()} DH
+                        </div>
+                        ${annonce.description ? `<div class="popup-description">${annonce.description}</div>` : ''}
+                    </div>
+                `;
+                
+                L.marker([lat, lng])
+                    .addTo(map)
+                    .bindPopup(popupContent, {
+                        maxWidth: 300,
+                        className: 'custom-popup'
+                    });
+            }
+        }
+    });
+    
+    // Fit map to show all markers
+    if (bounds.length > 0) {
+        map.fitBounds(bounds, {
+            padding: [20, 20],
+            maxZoom: 15
+        });
+    }
+    
+    // Add map controls
+    map.addControl(new L.Control.Fullscreen());
+    
+    console.log(`Map initialized with ${bounds.length} markers`);
+});
+</script>
+
+<style>
+/* Custom marker styles */
+.custom-marker {
+    background: transparent;
+    border: none;
+}
+
+/* Custom popup styles */
+.custom-popup .leaflet-popup-content-wrapper {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.custom-popup .leaflet-popup-tip {
+    background: white;
+}
+</style>
+{% endblock %}

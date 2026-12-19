@@ -1,0 +1,371 @@
+body {
+    font-family: sans-serif;
+    margin: 20px;
+    line-height: 1.6;
+}
+
+
+
+h1  {
+    color: #00008b !important;
+    border-bottom: #208efd 1px solid;
+    margin-bottom:5px ; /* Bleu foncé pour les titres */
+}
+
+h2{color: #00008b !important;
+     
+}
+
+h3{
+    color: #0024c4 !important;
+}
+
+header {
+    background-color: #add8e6; /* Bleu clair pour l'en-tête */
+    padding: 15px;
+}
+nav{
+    background-image: linear-gradient(rgb(255, 255, 255),rgb(228, 228, 255));
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 15px;
+}
+.bar {
+    height: 8px;
+    width: 0;
+    border-radius: 4px;
+    margin-bottom: 5px; /* يبدأ من عرض 0 */
+    /* التدرج اللوني من الأزرق إلى الأزرق السماوي */
+    background: linear-gradient(to right, rgb(0, 0, 148), skyblue);
+    /* ضبط حجم الخلفية بحيث نستطيع تحريكها لإحداث تأثير اللمعان */
+    background-size: 200% auto;
+    /* تطبيق أنيميشن متعدّدة:
+       - grow: لتوسيع الشريط من 0 إلى 100% خلال 0.5 ثانية.
+       - shine: تأثير اللمعان المستمر عبر تحريك خلفية التدرج */
+    animation: grow 0.5s forwards, shine 2s infinite;
+  }
+
+  /* أنيميشن توسيع الشريط */
+  @keyframes grow {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  /* أنيميشن تأثير اللمعان */
+  @keyframes shine {
+    0% {
+      background-position: 0% center;
+    }
+    50% {
+      background-position: 100% center;
+    }
+    100% {
+      background-position: 0% center;
+    }
+  }
+  
+nav ul a {
+    text-decoration: none !important;
+    color: #020cd2 !important; 
+    border-radius:5px !important;/* Bleu un peu plus soutenu pour les liens */
+} 
+nav ul a:hover {
+    text-decoration: none !important;
+    color: #f4f5fa !important;
+    background-color: #005aae !important;
+    border-radius:5px !important; /* Bleu un peu plus soutenu pour les liens */
+}
+nav ul .ared:hover {
+    text-decoration: none !important;
+    color: #f4f5fa !important;
+    background-color: #ad0000 !important;
+    border-radius:5px !important;
+    transform: scale(1) !important; /* Bleu un peu plus soutenu pour les liens */
+}
+
+    
+nav ul .ared {
+    text-decoration: none !important;
+    background-color:rgba(255, 255, 255, 0) !important;
+    color: #c70101 !important;
+    border-radius:5px !important;
+    width: 99.5%;
+    transition: transform 0.25s ease-in-out !important;
+    margin-right: auto;
+    margin-left: auto; /* Bleu un peu plus soutenu pour les liens */
+}
+
+
+nav a:hover {
+    text-decoration: underline;
+}
+.amenu{
+    margin: 5px;
+}
+
+
+button[type="submit"] {
+    background-color: #42a5f5; /* Bleu plus vif pour les boutons */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+button[type="submit"]:hover {
+    background-color: #1976d2; /* Bleu plus foncé au survol */
+}
+
+button {
+    
+    transition: transform 0.25s ease-in-out !important;
+}
+
+button:hover {
+    transform: scale(1.05) !important; /* زيادة الحجم بنسبة 10% */
+}
+
+.content {
+    margin-top: 20px;
+}
+
+footer {
+    margin-top: 20px;
+    border-top: 1px solid #ccc;
+    padding-top: 10px;
+    text-align: center;
+    color: #777;
+}
+
+.bg-blue{
+    background-image: linear-gradient(rgb(185, 185, 251),rgb(255, 255, 255));
+    border-bottom: #2d53ff solid 1px;
+}
+
+.cssCenter{
+    margin-left:auto;
+    margin-right: auto;
+    width: 35%;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgb(1, 12, 134);
+    background-color: rgb(253, 253, 253);
+    
+
+}
+.cssnice{
+    border: #00008b 1px solid;
+    border-radius: 10px;
+    padding: 40px;
+    background-image: linear-gradient(rgb(199, 201, 253),rgb(240, 240, 255));
+}
+
+.cssfilter{
+    border: #00008b 1px solid;
+    border-radius: 10px;
+    background-color: rgb(253, 253, 253);
+    padding: 30px;
+    padding-bottom: 40px;
+
+    display: grid;
+    margin-top:20px ;
+    margin-bottom: 20px;
+    gap: 20px;
+    row-gap: 5px;
+    grid-row: auto;
+    grid-template-columns: 33% 33% 33% ;
+    grid-template-rows: 20% 20% 20% 20% 20%;
+    
+}
+
+.cssfilter p{
+   padding-left: 10px;
+   padding-right: 10px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    height: 60%;
+    
+}
+.cssfilter p input{
+    
+    width: 70%;
+}
+.cssfilter p select{
+  
+    width: 70%;
+    
+    
+}
+
+.cssform{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.cssform p{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  
+}
+.cssform:nth-child(6){
+    margin-bottom: 1px;
+    
+}
+
+.cssform div{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+   
+}
+.cssform ul{
+    display: none;
+}
+.cssform p span{
+    display: none;
+}
+
+.navvh{
+   min-height:10vh ; 
+}   
+.mainvh{
+    min-height: 67vh;
+    padding-top: 50px;
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+.c-17 p input{
+    flex-grow: 1;
+    margin-left: 15px
+}
+
+.cssform .divcssform {
+    margin-left: auto;
+    margin-right: auto;
+    min-width: 30%;
+  
+    max-width: 80%;    
+}
+.divcssform{
+    margin-left: auto;
+    margin-right: auto;
+    min-width: 30%;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+    max-width: 80%;  
+}
+.cssContainer{
+    margin-left:auto;
+    margin-right: auto;
+    width: 90%;
+    padding: 20px;
+
+}
+
+.footercss{
+  
+    background-image: linear-gradient( #021255, #012ea9);
+    color: rgb(255, 255, 255);
+    
+}
+
+
+.navbarcssShadow{
+    box-shadow: 0px 10px 10px -8px rgb(116, 128, 253);
+    
+}
+.text_left{
+    text-align: start;
+    margin-bottom: 2px;
+}
+.css_input input{
+    width: 100%;
+}
+.smg{
+    min-height: 43vh;
+   
+}
+.form2{
+    margin-left:auto;
+    margin-right: auto;
+    width: 40%;
+    text-align: center;
+    padding: 30px;
+    padding-top: 30px;
+    border-radius: 10px;
+    border: 1px solid rgb(1, 12, 134);
+    background-image: linear-gradient(rgb(199, 201, 253),rgb(240, 240, 255));
+}
+.form2 div textarea{
+    width: 100%;
+    
+
+}
+
+.font_big_title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.font_med_title {
+    font-size: 18px;
+    font-weight: 600;
+}
+.font_small_title{
+    color: #005aae;
+}
+ .form22  div div{
+   display: flex;
+   flex-direction:row;
+   justify-content:space-between;
+}
+.form22 .hhh::before{
+    content: "";
+    width: 8px;
+    height: 8px;
+    background-color: rgb(255, 255, 255);
+    border: #0024c4 2px solid;
+    display: inline-block;
+    transform: rotate(45deg); /* تحويله إلى معيّن */
+    margin-top:6px;
+    margin-right: 8px;
+}
+/*
+.form22  div div div label{
+    min-width:25% ;
+    max-width: 50%;
+   flex-grow: 1; 
+} */ 
+
+/*
+.form22  div div label{
+    float: left;
+} */ 
+ .form22  div div .cv{
+    flex-grow: 1;
+    padding-left: 30px;
+}
+
+
+

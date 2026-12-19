@@ -1,0 +1,644 @@
+{% extends 'base_generic.html' %}
+{% load static %}
+{% block navbar %}
+{# Bloc navbar vide pour supprimer la barre de navigation#}
+{% endblock %}
+{% block title %}Bienvenue chez RentNow{% endblock %}
+{% block content %}
+<!-- Nouvelle barre de navigation personnalisée -->
+<nav class="custom-navbar">
+  <div class="container-fluid">
+    <div class="navbar-content">
+      <div class="logo-container">
+        <img src="{% static 'image/nom.png' %}" alt="Logo RentNow" class="navbar-logo">
+      </div>
+      <div class="login-link">
+        <a href="{% url 'rental:login' %}" class="btn btn-primary">Se connecter</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Carousel Section -->
+<div id="rentNowCarousel" class="carousel slide" data-bs-ride="carousel">
+  <!-- Indicators -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#rentNowCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#rentNowCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#rentNowCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    <button type="button" data-bs-target="#rentNowCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+    <button type="button" data-bs-target="#rentNowCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+    <button type="button" data-bs-target="#rentNowCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+    <button type="button" data-bs-target="#rentNowCarousel" data-bs-slide-to="6" aria-label="Slide 7"></button>
+    <button type="button" data-bs-target="#rentNowCarousel" data-bs-slide-to="7" aria-label="Slide 8"></button>
+    <button type="button" data-bs-target="#rentNowCarousel" data-bs-slide-to="8" aria-label="Slide 9"></button>
+    <button type="button" data-bs-target="#rentNowCarousel" data-bs-slide-to="9" aria-label="Slide 10"></button>
+    <button type="button" data-bs-target="#rentNowCarousel" data-bs-slide-to="10" aria-label="Slide 11"></button>
+  </div>
+
+  <!-- Wrapper for slides -->
+  <div class="carousel-inner">
+    <!-- Ajout des nouvelles images -->
+    <div class="carousel-item active" data-bg-image="{% static 'image/maro.jpg' %}" data-bg-color="#004080">
+      <div class="carousel-background"></div>
+      <div class="carousel-caption">
+        <!-- Texte "C'est le Maroc" supprimé -->
+      </div>
+    </div>
+    <div class="carousel-item" data-bg-image="{% static 'image/s.jpg' %}" data-bg-color="#004080">
+      <div class="carousel-background"></div>
+      <div class="carousel-caption">
+        <!-- Texte "C'est le Maroc" supprimé -->
+      </div>
+    </div>
+    <!-- Images existantes -->
+    <div class="carousel-item" data-bg-image="{% static 'image/manara.jpg' %}" data-bg-color="#004080">
+      <div class="carousel-background"></div>
+      <div class="carousel-caption">
+        <!-- Texte "C'est le Maroc" supprimé -->
+      </div>
+    </div>
+    <div class="carousel-item" data-bg-image="{% static 'image/sahra.jpg' %}" data-bg-color="#805000">
+      <div class="carousel-background"></div>
+      <div class="carousel-caption">
+        <!-- Texte "C'est le Maroc" supprimé -->
+      </div>
+    </div>
+    <div class="carousel-item" data-bg-image="{% static 'image/martil.jpg' %}" data-bg-color="#00608d">
+      <div class="carousel-background"></div>
+      <div class="carousel-caption">
+        <!-- Texte "C'est le Maroc" supprimé -->
+      </div>
+    </div>
+    <div class="carousel-item" data-bg-image="{% static 'image/ma.jpg' %}" data-bg-color="#004080">
+      <div class="carousel-background"></div>
+      <div class="carousel-caption">
+        <!-- Texte "C'est le Maroc" supprimé -->
+      </div>
+    </div>
+    <div class="carousel-item" data-bg-image="{% static 'image/casablanca.jpg' %}" data-bg-color="#004080">
+      <div class="carousel-background"></div>
+      <div class="carousel-caption">
+        <!-- Texte "C'est le Maroc" supprimé -->
+      </div>
+    </div>
+    <div class="carousel-item" data-bg-image="{% static 'image/mar.jpg' %}" data-bg-color="#004080">
+      <div class="carousel-background"></div>
+      <div class="carousel-caption">
+        <!-- Texte "C'est le Maroc" supprimé -->
+      </div>
+    </div>
+    <div class="carousel-item" data-bg-image="{% static 'image/maroc.jpg' %}" data-bg-color="#004080">
+      <div class="carousel-background"></div>
+      <div class="carousel-caption">
+        <!-- Texte "C'est le Maroc" supprimé -->
+      </div>
+    </div>
+    <div class="carousel-item" data-bg-image="{% static 'image/rabat.jpg' %}" data-bg-color="#004080">
+      <div class="carousel-background"></div>
+      <div class="carousel-caption">
+        <!-- Texte "C'est le Maroc" supprimé -->
+      </div>
+    </div>
+    <div class="carousel-item" data-bg-image="{% static 'image/ji.jpg' %}" data-bg-color="#004080">
+      <div class="carousel-background"></div>
+      <div class="carousel-caption">
+        <!-- Texte "C'est le Maroc" supprimé -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#rentNowCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#rentNowCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<!-- Nouvelle section de recherche -->
+<div class="search-container">
+  <div class="search-content">
+    <h1 class="display-4 fw-bold">Bienvenue sur notre site de location immobilière</h1>
+    <p class="lead mt-3 larger-text">
+      Le meilleur endroit pour trouver et louer des biens immobiliers facilement et rapidement.
+    </p>
+    
+    <!-- Nouvelle barre de recherche inspirée du CodePen -->
+    <div class="search-local">
+      <div class="icon">
+        <ion-icon name="location-outline"></ion-icon>
+      </div>
+      <form action="{% url 'rental:home' %}" method="GET" class="search-form">
+        <div class="search-input-container">
+          <input type="text" name="city" placeholder="Rechercher une ville..." aria-label="Rechercher une ville" id="citySearch">
+          <div class="popular-cities-dropdown" id="popularCities">
+            <div class="popular-cities-header">Villes populaires</div>
+            <ul>
+              <li><a href="{% url 'rental:home' %}?city=Casablanca">Casablanca</a></li>
+              <li><a href="{% url 'rental:home' %}?city=Rabat">Rabat</a></li>
+              <li><a href="{% url 'rental:home' %}?city=Marrakech">Marrakech</a></li>
+              <li><a href="{% url 'rental:home' %}?city=Tanger">Tanger</a></li>
+              <li><a href="{% url 'rental:home' %}?city=Agadir">Agadir</a></li>
+              <li><a href="{% url 'rental:home' %}?city=Fès">Fès</a></li>
+              <li><a href="{% url 'rental:home' %}?city=Meknès">Meknès</a></li>
+              <li><a href="{% url 'rental:home' %}?city=Tétouan">Tétouan</a></li>
+            </ul>
+          </div>
+        </div>
+        <button type="submit">
+          <a href="#">Rechercher</a>
+          <ion-icon name="search-outline" class="search-icon"></ion-icon>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Script pour les icônes -->
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Set up carousel backgrounds
+  const carouselItems = document.querySelectorAll('.carousel-item');
+  const windowHeight = window.innerHeight;
+  
+  // Set height for carousel items
+  carouselItems.forEach(item => {
+    // Set height to window height
+    item.style.height = windowHeight + 'px';
+    
+    // Set background image and color
+    const bgImage = item.getAttribute('data-bg-image');
+    const bgColor = item.getAttribute('data-bg-color');
+    const bgElement = item.querySelector('.carousel-background');
+    
+    if (bgElement) {
+      bgElement.style.backgroundImage = 'url(' + bgImage + ')';
+      bgElement.style.backgroundColor = bgColor;
+    }
+  });
+  
+  // Update heights on window resize
+  window.addEventListener('resize', function() {
+    const newHeight = window.innerHeight;
+    carouselItems.forEach(item => {
+      item.style.height = newHeight + 'px';
+    });
+  });
+  
+  // Initialize Bootstrap 5 carousel
+  const carousel = document.getElementById('rentNowCarousel');
+  if (carousel) {
+    const bsCarousel = new bootstrap.Carousel(carousel, {
+      interval: 3000,
+      pause: false
+    });
+  }
+  
+  // Add click outside listener to close dropdown
+  document.addEventListener('click', function(event) {
+    const searchContainer = document.querySelector('.search-input-container');
+    const dropdown = document.getElementById('popularCities');
+    
+    if (!searchContainer.contains(event.target)) {
+      dropdown.style.display = 'none';
+    }
+  });
+  
+  // Show dropdown when input is focused
+  const searchInput = document.getElementById('citySearch');
+  const dropdown = document.getElementById('popularCities');
+  
+  searchInput.addEventListener('focus', function() {
+    dropdown.style.display = 'block';
+  });
+  
+  // Handle input changes to filter cities
+  searchInput.addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase();
+    const cityLinks = dropdown.querySelectorAll('a');
+    
+    cityLinks.forEach(link => {
+      const cityName = link.textContent.toLowerCase();
+      if (cityName.includes(searchTerm)) {
+        link.parentElement.style.display = 'block';
+      } else {
+        link.parentElement.style.display = 'none';
+      }
+    });
+  });
+});
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Import des polices */
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+  
+  /* Styles pour la nouvelle barre de navigation */
+  .custom-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: #ffffff; /* Barre de navigation blanche */
+    height: 100px; /* Hauteur augmentée */
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  .navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 30px;
+  }
+  
+  .navbar-logo {
+  height: 80px; /* أصغر من 200px باش ما يرفعش الشريط */
+  width: auto;
+  transform: scale(5.2); /* تكبير بصري */
+  transform-origin: left center; /* يخلي التكبير يبدأ من اليسار */
+  } 
+
+  
+  .login-link {
+    margin-left: auto;
+  }
+  
+  .login-link .btn {
+    font-weight: 700;
+    padding: 12px 30px; /* Bouton plus grand */
+    font-size: 18px; /* Texte plus grand */
+    background-color: #0056b3; /* Couleur du bouton */
+    border-color: #0056b3;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+  
+  .login-link .btn:hover {
+    background-color: #004494;
+    border-color: #004494;
+    transform: scale(1.05);
+    transition: all 0.2s ease;
+  }
+  
+  /* Carousel Styles */
+  #rentNowCarousel {
+    position: fixed;
+    top: 100px; /* Ajusté pour laisser place à la navbar plus haute */
+    left: 0;
+    width: 100%;
+    height: calc(100% - 100px); /* Ajusté pour laisser place à la navbar plus haute */
+    z-index: 0;
+  }
+  
+  .carousel-item {
+    width: 100%;
+    height: calc(100vh - 100px); /* Ajusté pour laisser place à la navbar plus haute */
+    overflow: hidden;
+  }
+  
+  .carousel-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  /* Supprimé le style pour le texte "C'est le Maroc" */
+  
+  /* Nouvelle Search Container Styles */
+  .search-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95%; 
+    max-width: 1300px; /* Largeur maximale encore plus grande */
+    z-index: 10;
+    margin-top: 50px; /* Pour compenser la navbar plus haute */
+  }
+  
+  .search-content {
+    text-align: center;
+    width: 100%;
+  }
+  
+  /* Styles pour le texte dans la zone de recherche */
+  .search-content h1 {
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+    margin-bottom: 25px;
+    font-size: 3.2rem; /* Texte plus grand */
+  }
+  
+  .search-content p {
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+    margin-bottom: 25px;
+    font-size: 1.4rem; /* Texte plus grand */
+  }
+  
+  .larger-text {
+    font-size: 1.5rem !important;
+  }
+  
+  /* Styles pour la nouvelle barre de recherche */
+  .search-local {
+  width: 100%;
+  max-width: 110rem;
+  display: flex;
+  align-items: center;
+  margin: 20px auto 0;
+  padding-left: 1.5rem;
+  background: #fbfbfb;
+  border-radius: 1rem;
+  min-height: 5rem; /* نقصناها بزاف */
+  height: 120px;
+  border: 0.1rem solid #292929;
+  border-right: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  }
+
+  
+  .search-form {
+    display: flex;
+    flex: 1;
+    height: 100%;
+  }
+  
+  /* Icon */
+  .icon {
+  color: #0056b3;
+  font-size: 2.8rem; /* نقص الحجم شوية باش يجي متناسب */
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-right: 1rem;
+ }
+
+  
+  .icon:hover {
+    animation: funny-icon 0.4s ease-in-out;
+  }
+  
+  @keyframes funny-icon {
+    0% {
+      scale: 1;
+    }
+    50% {
+      scale: 0.8;
+      transform-origin: bottom;
+      transform: rotate(-15deg);
+    }
+    100% {
+      scale: 1;
+    }
+  }
+  
+  /* Input */
+  .search-local input {
+    height: 100%;
+    width: 100%;
+    flex: 1 1 25rem;
+    background: #fbfbfb;
+    display: flex;
+    outline: none;
+    border: none;
+    color: #292929;
+    font-size: 3rem; /* Taille de police encore plus grande */
+    text-align: left; /* Pour le français */
+    direction: ltr; /* Pour le français */
+    padding: 0 25px; /* Padding plus grand */
+  }
+  
+  input[type="text"]::placeholder {
+    color: #292929;
+    font-size: 3rem; /* Taille de police encore plus grande */
+  }
+  
+  /* Button */
+  .search-local button {
+    background: #0056b3;
+    border: none;
+    border-radius: 0 1.2rem 1.2rem 0;
+    font-weight: 600;
+    font-size: 2.8rem; /* Taille de police encore plus grande */
+    height: 120px; /* Hauteur plus grande */
+    width: 22rem; /* Largeur plus grande */
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+  }
+  
+  button a {
+    color: #fbfbfb;
+    text-decoration: none;
+  }
+  
+  .search-local button .search-icon {
+    display: none;
+  }
+  
+  .search-local button:hover {
+    letter-spacing: 0.5rem;
+    background-color: #004494;
+  }
+  
+  /* Basic page setup */
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+    font-family: "Inter", sans-serif;
+  }
+  
+  /* Hide scrollbar during carousel view */
+  body {
+    overflow-y: hidden;
+  }
+  
+  /* RTL Support for Arabic text */
+  [dir="rtl"], .rtl-text {
+    direction: rtl;
+    text-align: right;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .search-local {
+      padding-left: 15px;
+      min-height: 8rem;
+    }
+    
+    .search-container {
+      width: 95%;
+    }
+    
+    .navbar-content {
+      padding: 0 15px;
+    }
+    
+    .navbar-logo {
+      height: 60px;
+    }
+    
+    .search-local button {
+      height: 8rem;
+      width: 18rem;
+    }
+    
+    input[type="text"]::placeholder {
+      font-size: 2.6rem;
+    }
+    
+    .custom-navbar {
+      height: 90px;
+    }
+    
+    #rentNowCarousel {
+      top: 90px;
+      height: calc(100% - 90px);
+    }
+    
+    .carousel-item {
+      height: calc(100vh - 90px);
+    }
+  }
+  
+  @media (max-width: 575px) {
+    .search-local {
+      padding-left: 10px;
+      column-gap: 0.25rem;
+      min-height: 7rem;
+    }
+    
+    .search-local button {
+      width: 14rem;
+      height: 7rem;
+    }
+    
+    button a {
+      display: none;
+    }
+    
+    .search-local button .search-icon {
+      display: block;
+      margin-inline: auto;
+      color: #fbfbfb;
+      font-size: 3.2rem;
+    }
+    
+    input[type="text"]::placeholder {
+      font-size: 2.2rem;
+    }
+    
+    .search-content h1 {
+      font-size: 28px;
+    }
+    
+    .search-content p {
+      font-size: 18px;
+    }
+    
+    .icon {
+      font-size: 3.2rem;
+    }
+    
+    .custom-navbar {
+      height: 80px;
+    }
+    
+    #rentNowCarousel {
+      top: 80px;
+      height: calc(100% - 80px);
+    }
+    
+    .carousel-item {
+      height: calc(100vh - 80px);
+    }
+    
+    .navbar-logo {
+      height: 50px;
+    }
+    
+    .login-link .btn {
+      padding: 8px 20px;
+      font-size: 16px;
+    }
+  }
+
+  /* Styles for the search input container and dropdown */
+  .search-input-container {
+    position: relative;
+    flex: 1;
+    height: 100%;
+  }
+
+  .popular-cities-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 0 0 1rem 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+  }
+
+  .popular-cities-header {
+    padding: 1rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #0056b3;
+    border-bottom: 1px solid #eee;
+  }
+
+  .popular-cities-dropdown ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .popular-cities-dropdown li {
+    padding: 0;
+  }
+
+  .popular-cities-dropdown a {
+    display: block;
+    padding: 1.2rem 2rem;
+    color: #292929;
+    text-decoration: none;
+    font-size: 1.8rem;
+    transition: all 0.2s ease;
+  }
+
+  .popular-cities-dropdown a:hover {
+    background-color: #f5f5f5;
+    color: #0056b3;
+  }
+
+  /* Show dropdown when input is focused */
+  .search-input-container:focus-within .popular-cities-dropdown {
+    display: block;
+  }
+</style>
+{% endblock %}

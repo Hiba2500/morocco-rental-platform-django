@@ -1,0 +1,575 @@
+{% extends 'base_generic.html' %}
+{% load static %}
+{% block navbar %}
+{# Bloc navbar vide pour supprimer la barre de navigation #}
+{% endblock %}
+{% block title %}Connexion{% endblock %}
+{% block content %}
+<div class="wrapper">
+  <!-- Les titres ont été supprimés comme demandé -->
+
+  <div class="logo-container">
+    <img src="{% static 'image/logo.jpg' %}" alt="Ma RentNow Logo" class="logo">
+  </div>
+  <div class="form-container">
+    <div class="slide-controls">
+      <input type="radio" name="slide" id="login" {% if request.resolver_match.url_name == 'login' %}checked{% endif %}>
+      <input type="radio" name="slide" id="signup" {% if request.resolver_match.url_name == 'signup' %}checked{% endif %}>
+      <label for="login" class="slide login">Connexion</label>
+      <label for="signup" class="slide signup">Inscription</label>
+      <div class="slider-tab"></div>
+    </div>
+    <div class="form-inner">
+      <!-- Formulaire de connexion -->
+      <form action="{% url 'rental:login' %}" method="post" class="login">
+        {% csrf_token %}
+        {% if form.non_field_errors and request.resolver_match.url_name == 'login' %}
+        <div class="error-message">
+          {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+        
+        <div class="field">
+          <input type="text" name="username" placeholder="Adresse Email" required 
+                 value="{% if request.resolver_match.url_name == 'login' %}{{ form.username.value|default:'' }}{% endif %}">
+          {% if form.username.errors and request.resolver_match.url_name == 'login' %}
+          <div class="field-error">
+            {% for error in form.username.errors %}
+              <span>{{ error }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        
+        <div class="field">
+          <input type="password" name="password" placeholder="Mot de passe" required>
+          {% if form.password.errors and request.resolver_match.url_name == 'login' %}
+          <div class="field-error">
+            {% for error in form.password.errors %}
+              <span>{{ error }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        
+        <div class="pass-link"><a href="#">Mot de passe oublié?</a></div>
+        <div class="field btn">
+          <div class="btn-layer"></div>
+          <input type="submit" value="Se connecter">
+        </div>
+        <div class="social-login">
+          <p>Ou se connecter avec</p>
+          <div class="social-buttons">
+            <button type="button" class="google-btn"><i class="fab fa-google"></i> Google</button>
+          </div>
+        </div>
+        <div class="signup-link">Pas de compte? <a href="#" id="to-signup">S'inscrire maintenant</a></div>
+      </form>
+      
+      <!-- Formulaire d'inscription modifié -->
+      <form action="{% url 'rental:signup' %}" method="post" class="signup">
+        {% csrf_token %}
+        {% if request.resolver_match.url_name == 'signup' and form.errors %}
+        <div class="error-message">
+          {% for field in form %}
+            {% for error in field.errors %}
+              <p><strong>{{ field.label }} :</strong> {{ error }}</p>
+            {% endfor %}
+          {% endfor %}
+          {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- Ajout des nouveaux champs: Nom, Prénom -->
+        <div class="field">
+          <input type="text" name="nom" placeholder="Nom" required
+                 value="{% if request.resolver_match.url_name == 'signup' %}{{ form.nom.value|default:'' }}{% endif %}">
+        </div>
+        
+        <div class="field">
+          <input type="text" name="prenom" placeholder="Prénom" required
+                 value="{% if request.resolver_match.url_name == 'signup' %}{{ form.prenom.value|default:'' }}{% endif %}">
+        </div>
+        
+        <div class="field">
+          <input type="text" name="{{ signup_form.email.name|default:'email' }}" placeholder="Adresse Email" required
+                 value="{% if request.resolver_match.url_name == 'signup' %}{{ form.email.value|default:'' }}{% endif %}">
+        </div>
+        
+        <!-- Choix de rôle -->
+        <div class="role-field">
+          <label class="role-label">Rôle:</label>
+          <div class="role-options">
+            <label class="role-option">
+              <input type="radio" name="role" value="locataire" checked> Locataire
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="proprietaire"> Propriétaire
+            </label>
+          </div>
+        </div>
+        
+        <div class="field">
+          <input type="password" name="{{ signup_form.password1.name|default:'password1' }}" placeholder="Mot de passe" required>
+        </div>
+        
+        <div class="field">
+          <input type="password" name="{{ signup_form.password2.name|default:'password2' }}" placeholder="Confirmer le mot de passe" required>
+        </div>
+        
+        <div class="field btn">
+          <div class="btn-layer"></div>
+          <input type="submit" value="S'inscrire">
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css');
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+html,body{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  background-image: url('{% static "image/back.jpg" %}');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 0;
+}
+::selection{
+  background: #1a75ff;
+  color: #fff;
+}
+.wrapper{
+  overflow: hidden;
+  max-width: 600px; /* Augmentation de la largeur du formulaire */
+  width: 90%; /* S'adapte mieux aux différentes tailles d'écran */
+  background: rgba(255, 255, 255, 0); /* Transparence à 100% */
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0px 15px 30px rgba(0,0,0,0.4);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  z-index: 1;
+}
+.wrapper .title-text{
+  display: flex;
+  width: 200%;
+}
+/* Les styles du titre ont été supprimés car les titres ont été enlevés */
+.logo-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.logo {
+  max-height: 100px;
+  max-width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.wrapper .slide-controls{
+  position: relative;
+  display: flex;
+  height: 50px;
+  width: 100%;
+  overflow: hidden;
+  margin: 20px 0 10px 0;
+  justify-content: space-between;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  background: rgba(255, 255, 255, 0); /* Transparence à 100% */
+}
+.slide-controls .slide{
+  height: 100%;
+  width: 100%;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 48px;
+  cursor: pointer;
+  z-index: 1;
+  transition: all 0.6s ease;
+}
+.slide-controls label.signup{
+  color: #ffffff;
+}
+.slide-controls .slider-tab{
+  position: absolute;
+  height: 100%;
+  width: 50%;
+  left: 0;
+  z-index: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  transition: all 0.6s cubic-bezier(0.68,-0.55,0.265,1.55);
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.5);
+}
+input[type="radio"]{
+  display: none;
+}
+#signup:checked ~ .slider-tab{
+  left: 50%;
+}
+#signup:checked ~ label.signup{
+  color: #fff;
+  cursor: default;
+  user-select: none;
+}
+#signup:checked ~ label.login{
+  color: rgba(255, 255, 255, 0.7);
+}
+#login:checked ~ label.signup{
+  color: rgba(255, 255, 255, 0.7);
+}
+#login:checked ~ label.login{
+  cursor: default;
+  user-select: none;
+}
+.wrapper .form-container{
+  width: 100%;
+  overflow: hidden;
+}
+.form-container .form-inner{
+  display: flex;
+  width: 200%;
+}
+.form-container .form-inner form{
+  width: 50%;
+  transition: all 0.6s cubic-bezier(0.68,-0.55,0.265,1.55);
+}
+.form-inner form .field{
+  height: 50px;
+  width: 100%;
+  margin-top: 20px;
+  position: relative;
+}
+.form-inner form .field input{
+  height: 100%;
+  width: 100%;
+  outline: none;
+  padding-left: 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0);
+  color: #ffffff;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(255,255,255,0.1);
+}
+.form-inner form .field input:focus{
+  border-color: #3b82f6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+.form-inner form .field input::placeholder{
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+}
+form .field input:focus::placeholder{
+  color: rgba(255, 255, 255, 1);
+}
+.form-inner form .pass-link{
+  margin-top: 8px;
+  text-align: right;
+}
+.form-inner form .signup-link{
+  text-align: center;
+  margin-top: 20px;
+}
+.form-inner form .pass-link a,
+.form-inner form .signup-link a{
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.form-inner form .pass-link a:hover,
+.form-inner form .signup-link a:hover{
+  text-decoration: underline;
+  color: #60a5fa;
+}
+form .btn{
+  height: 50px;
+  width: 100%;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 25px;
+}
+form .btn .btn-layer{
+  height: 100%;
+  width: 300%;
+  position: absolute;
+  left: -100%;
+  background: linear-gradient(135deg, #2563eb, #3b82f6, #60a5fa, #93c5fd);
+  border-radius: 12px;
+  transition: all 0.4s ease;
+}
+form .btn:hover .btn-layer{
+  left: 0;
+}
+form .btn input[type="submit"]{
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+  position: relative;
+  background: none;
+  border: none;
+  color: #fff;
+  padding-left: 0;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+.error-message {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: rgba(244, 67, 54, 0.2);
+  color: #ff6b6b;
+  font-size: 14px;
+  border-left: 4px solid #f44336;
+}
+.field-error {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-top: 5px;
+  padding-left: 5px;
+}
+/* Style pour le champ du rôle */
+.role-field {
+  margin-top: 20px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+.role-label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 500;
+}
+.role-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+.role-option {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 8px 15px;
+  background: rgba(255, 255, 255, 0);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  flex: 1;
+  justify-content: center;
+  color: #ffffff;
+}
+.role-option:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: #3b82f6;
+}
+.role-option input[type="radio"] {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+/* Styles pour le bouton de média social Google */
+.social-login {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.social-login p {
+  color: #ffffff;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+}
+
+.social-buttons button {
+  width: 80%;
+  padding: 12px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-buttons button i {
+  margin-right: 10px;
+}
+
+/* Style spécifique pour le bouton Google */
+.google-btn {
+  background: #ffffff;
+  color: #444;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  border: 1px solid #ddd;
+}
+
+.google-btn:hover {
+  background: #f5f5f5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Animation subtile pour la page */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wrapper {
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Ajout d'une légère lueur sur le contour du formulaire pour améliorer la visibilité */
+.wrapper::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #3b82f6, transparent, #3b82f6);
+  z-index: -1;
+  border-radius: 18px;
+  filter: blur(10px);
+  opacity: 0.2;
+  animation: glowEffect 3s infinite alternate;
+}
+
+@keyframes glowEffect {
+  0% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 0.4;
+  }
+}
+
+/* Amélioration de la lisibilité avec fond semi-transparent */
+.form-inner form {
+  padding: 15px;
+  background: rgba(255, 255, 255, 0);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive design pour différentes tailles d'écran */
+@media (max-width: 768px) {
+  .wrapper {
+    max-width: 90%;
+    padding: 20px;
+  }
+  
+  .wrapper .title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .role-options {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .role-option {
+    width: 100%;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const loginText = document.querySelector(".title-text .login");
+  const loginForm = document.querySelector("form.login");
+  const loginBtn = document.querySelector("label.login");
+  const signupBtn = document.querySelector("label.signup");
+  const signupLink = document.querySelector("form .signup-link a");
+  
+  // Définir l'état initial en fonction de la page actuelle
+  if (document.getElementById('signup').checked) {
+    loginForm.style.marginLeft = "-50%";
+    loginText.style.marginLeft = "-50%";
+  }
+  
+  signupBtn.onclick = (()=>{
+    loginForm.style.marginLeft = "-50%";
+    loginText.style.marginLeft = "-50%";
+  });
+  
+  loginBtn.onclick = (()=>{
+    loginForm.style.marginLeft = "0%";
+    loginText.style.marginLeft = "0%";
+  });
+  
+  document.getElementById('to-signup').onclick = (()=>{
+    signupBtn.click();
+    return false;
+  });
+  
+  // Animation pour les champs de formulaire lors de la mise au point
+  const inputFields = document.querySelectorAll('.field input');
+  inputFields.forEach(input => {
+    input.addEventListener('focus', function() {
+      this.parentElement.classList.add('focused');
+    });
+    input.addEventListener('blur', function() {
+      if(this.value === '') {
+        this.parentElement.classList.remove('focused');
+      }
+    });
+  });
+});
+</script>
+{% endblock %}

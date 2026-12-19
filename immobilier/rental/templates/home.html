@@ -1,0 +1,575 @@
+{% extends "base_generic.html" %}
+{% load static %}
+
+{% block title %}Accueil - Location Immobilière{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+      crossorigin=""/>
+<style>
+    /* Container width constraints for desktop */
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Hero section adjustments */
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 0;
+        margin-bottom: 50px;
+        border-radius: 15px;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    /* Main content layout */
+    .main-content-wrapper {
+        display: flex;
+        gap: 30px;
+        margin: 0 auto;
+        max-width: 1400px;
+        padding: 0 20px;
+    }
+
+    .main-content {
+        flex: 1;
+        min-width: 0; /* Prevents flex item from overflowing */
+    }
+
+    .sidebar {
+        width: 400px;
+        flex-shrink: 0;
+    }
+    
+    /* Card grid adjustments */
+    .property-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    .annonce-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: white;
+        height: 100%;
+    }
+
+    .annonce-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .annonce-card .card {
+        border: none;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .annonce-card .card-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 1.25rem;
+    }
+
+    .annonce-card .card-title {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+
+    .annonce-card .card-text {
+        color: #666;
+        margin-bottom: 1rem;
+        flex: 1;
+    }
+
+    .annonce-card .card-text:last-child {
+        margin-bottom: 0;
+    }
+
+    .annonce-image {
+        height: 200px;
+        object-fit: cover;
+        border-radius: 15px 15px 0 0;
+        width: 100%;
+    }
+
+    .price-tag {
+        background: linear-gradient(90deg, #3498db 0%, #6dd5fa 100%);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: bold;
+        display: inline-block;
+        margin: 10px 0;
+        border: none;
+    }
+
+    .annonce-card .btn {
+        margin-top: auto;
+        width: 100%;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 500;
+    }
+
+    .annonce-card .btn-primary {
+        background: linear-gradient(90deg, #3498db 0%, #6dd5fa 100%);
+        border: none;
+    }
+
+    .annonce-card .btn-secondary {
+        background: #f8f9fa;
+        color: #2c3e50;
+        border: 1px solid #e9ecef;
+    }
+
+    .annonce-card .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Map container adjustments */
+    .map-container {
+        position: sticky;
+        top: 20px;
+        height: calc(100vh - 40px);
+        min-height: 600px;
+        max-height: 800px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .map-header {
+        background: linear-gradient(90deg, #3498db 0%, #6dd5fa 100%);
+        padding: 20px;
+        color: white;
+        border-bottom: none;
+    }
+
+    .map-header h5 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .map-header small {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.9rem;
+    }
+
+    #homeMap {
+        height: 600px !important;
+        min-height: 400px;
+        width: 100%;
+        border-radius: 0 0 15px 15px;
+        background: #e9ecef;
+    }
+
+    /* Filter form adjustments */
+    .filter-form {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+    }
+
+    .filter-form .row {
+        margin: 0 -10px;
+    }
+
+    .filter-form .col-md-3 {
+        padding: 0 10px;
+        margin-bottom: 15px;
+    }
+
+    /* Responsive breakpoints */
+    @media (min-width: 1200px) {
+        .container {
+            padding: 0 30px;
+        }
+    }
+
+    @media (min-width: 1400px) {
+        .container {
+            padding: 0 40px;
+        }
+    }
+
+    /* Stats section */
+    .stats-section {
+        background: #f8f9fa;
+        padding: 40px 0;
+        border-radius: 15px;
+        margin: 40px 0;
+    }
+    
+    .stat-item {
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .stat-number {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: #3498db;
+    }
+
+    /* Existing styles... */
+    .section-title {
+        color: #2c3e50;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+    
+    .location-tag {
+        color: #7f8c8d;
+        font-size: 0.9em;
+    }
+    
+    .stats-section {
+        background: #f8f9fa;
+        padding: 40px 0;
+        border-radius: 15px;
+        margin: 40px 0;
+    }
+    
+    .stat-item {
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .stat-number {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: #3498db;
+    }
+
+    /* Add new styles for search results */
+    .search-results-container {
+        margin-top: 30px;
+        padding: 20px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-results-container h2 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+    }
+
+    .no-results-message {
+        text-align: center;
+        padding: 20px;
+        color: #666;
+        font-size: 1.1em;
+    }
+
+    .loading-spinner {
+        text-align: center;
+        padding: 20px;
+        display: none;
+    }
+
+    .loading-spinner i {
+        font-size: 2em;
+        color: #0056b3;
+    }
+
+    /* Add styles for search results */
+    .search-results-section {
+        margin-top: 30px;
+        padding: 20px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-results-section h2 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+    }
+
+    /* Adjust card sizes for the new layout */
+    .property-card .card {
+        transition: transform 0.2s ease;
+    }
+
+    .property-card .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .property-card .card-img-top {
+        height: 200px;
+        object-fit: cover;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 mb-4">Trouvez votre logement idéal</h1>
+        <p class="lead mb-4">Découvrez les meilleures offres de location immobilière au Maroc</p>
+        <a href="{% url 'rental:annonces_list' %}" class="btn btn-light btn-lg">
+            <i class="bi bi-search"></i> Voir toutes les annonces
+        </a>
+    </div>
+</div>
+
+<!-- Main Content and Map Layout -->
+<div class="main-content-wrapper">
+    <!-- Main Content Column -->
+    <div class="main-content">
+        <!-- Filter Form -->
+        <div class="filter-form">
+            <form method="get" class="row g-4">
+                <div class="col-md-3">
+                    <label for="id_titre" class="form-label">Titre</label>
+                    <input type="text" name="titre" id="id_titre" class="form-control" value="{{ request.GET.titre }}" placeholder="Rechercher par titre">
+                </div>
+                <div class="col-md-3">
+                    <label for="id_ville" class="form-label">Ville</label>
+                    <input type="text" name="ville" id="id_ville" class="form-control" value="{{ request.GET.ville }}" placeholder="Entrez la ville">
+                </div>
+                <div class="col-md-3">
+                    <label for="id_surface_min" class="form-label">Surface minimale (m²)</label>
+                    <input type="number" name="surface_min" id="id_surface_min" class="form-control" value="{{ request.GET.surface_min }}" placeholder="Min">
+                </div>
+                <div class="col-md-3">
+                    <label for="id_surface_max" class="form-label">Surface maximale (m²)</label>
+                    <input type="number" name="surface_max" id="id_surface_max" class="form-control" value="{{ request.GET.surface_max }}" placeholder="Max">
+                </div>
+                <div class="col-md-3">
+                    <label for="id_prix_min" class="form-label">Prix minimum (DH)</label>
+                    <input type="number" name="prix_min" id="id_prix_min" class="form-control" value="{{ request.GET.prix_min }}" placeholder="Min">
+                </div>
+                <div class="col-md-3">
+                    <label for="id_prix_max" class="form-label">Prix maximum (DH)</label>
+                    <input type="number" name="prix_max" id="id_prix_max" class="form-control" value="{{ request.GET.prix_max }}" placeholder="Max">
+                </div>
+                <div class="col-md-3">
+                    <label for="id_etage" class="form-label">Étage</label>
+                    <input type="number" name="etage" id="id_etage" class="form-control" value="{{ request.GET.etage }}" placeholder="Numéro d'étage">
+                </div>
+                <div class="col-md-3">
+                    <label for="id_secteur" class="form-label">Secteur</label>
+                    <input type="text" name="secteur" id="id_secteur" class="form-control" value="{{ request.GET.secteur }}" placeholder="Nom du secteur">
+                </div>
+                <div class="col-md-3">
+                    <label for="id_type_bien" class="form-label">Type de bien</label>
+                    <select name="type_bien" id="id_type_bien" class="form-select">
+                        <option value="">Tous les types</option>
+                        <option value="appartement" {% if request.GET.type_bien == 'appartement' %}selected{% endif %}>Appartement</option>
+                        <option value="maison" {% if request.GET.type_bien == 'maison' %}selected{% endif %}>Maison</option>
+                        <option value="villa" {% if request.GET.type_bien == 'villa' %}selected{% endif %}>Villa</option>
+                        <option value="studio" {% if request.GET.type_bien == 'studio' %}selected{% endif %}>Studio</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="id_chambres" class="form-label">Nombre de chambres</label>
+                    <input type="number" name="chambres" id="id_chambres" class="form-control" value="{{ request.GET.chambres }}" placeholder="Nombre de chambres">
+                </div>
+                <div class="col-md-3">
+                    <label for="id_salles_bain" class="form-label">Nombre de salles de bain</label>
+                    <input type="number" name="salles_bain" id="id_salles_bain" class="form-control" value="{{ request.GET.salles_bain }}" placeholder="Nombre de salles de bain">
+                </div>
+                <div class="col-md-3">
+                    <label for="id_source" class="form-label">Source</label>
+                    <select name="source" id="id_source" class="form-select">
+                        <option value="">Toutes les sources</option>
+                        <option value="local" {% if request.GET.source == 'local' %}selected{% endif %}>Local</option>
+                        <option value="mitula" {% if request.GET.source == 'mitula' %}selected{% endif %}>Mitula</option>
+                        <option value="mubawab" {% if request.GET.source == 'mubawab' %}selected{% endif %}>Mubawab</option>
+                    </select>
+                </div>
+                <div class="col-12 mt-3">
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary flex-grow-1" type="submit">
+                            <i class="bi bi-search"></i> Filtrer
+                        </button>
+                        <a href="{% url 'rental:home' %}" class="btn btn-secondary flex-grow-1">
+                            <i class="bi bi-x-circle"></i> Réinitialiser
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Listings Grid -->
+        <div class="property-grid">
+            {% if all_ads %}
+                {% for ad in all_ads %}
+                    <div class="annonce-card">
+                        <div class="card h-100">
+                            {% if ad.source == 'local' and ad.image %}
+                                <img src="{{ ad.image.url }}" class="card-img-top annonce-image" alt="{{ ad.titre }}">
+                            {% elif ad.source != 'local' and ad.images and ad.images.0 %}
+                                <img src="{{ ad.images.0 }}" class="card-img-top annonce-image" alt="{{ ad.titre }}">
+                            {% else %}
+                                <img src="{% static 'image/default-property.jpg' %}" class="card-img-top annonce-image" alt="Default Image">
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="bi bi-house-door"></i> {{ ad.titre }}
+                                </h5>
+                                <p class="card-text">
+                                    <i class="bi bi-card-text"></i>
+                                    <strong>Description:</strong>
+                                    {{ ad.description|truncatechars:120 }}
+                                </p>
+                                <p class="card-text">
+                                    <i class="bi bi-cash-coin"></i>
+                                    <span class="price-tag bg-primary bg-gradient text-white px-3 py-1 rounded-pill">
+                                        {{ ad.prix }} DH
+                                    </span>
+                                </p>
+                                <p class="card-text">
+                                    <i class="bi bi-globe"></i>
+                                    <small class="text-muted">Source: {{ ad.source|title }}</small>
+                                </p>
+                                {% if ad.source == 'local' and ad.id %}
+                                    <a href="{% url 'rental:annonce_detail' ad.id %}" class="btn btn-primary">Voir détails</a>
+                                {% elif ad.source != 'local' and ad.url %}
+                                    <a href="{{ ad.url }}" class="btn btn-secondary" target="_blank">Voir détails</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        Aucune annonce disponible pour le moment.
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Map Sidebar -->
+    <div class="sidebar">
+        <div class="map-container">
+            <div class="map-header">
+                <h5 class="mb-0">Carte des biens immobiliers</h5>
+            </div>
+            <div id="homeMap"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 stat-item">
+                <div class="stat-number">{{ map_annonces_count }}</div>
+                <div class="stat-label">Biens disponibles</div>
+            </div>
+            <div class="col-md-3 stat-item">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Villes couvertes</div>
+            </div>
+            <div class="col-md-3 stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Clients satisfaits</div>
+            </div>
+            <div class="col-md-3 stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Support client</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="text-center mt-5">
+    <a href="{% url 'rental:annonces_list' %}" class="btn btn-primary btn-lg">
+        <i class="bi bi-grid-3x3-gap"></i> Voir toutes les annonces
+    </a>
+    <a href="{% url 'rental:create_annonce' %}" class="btn btn-outline-primary btn-lg ms-3">
+        <i class="bi bi-plus-circle"></i> Publier une annonce
+    </a>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let annonces = [];
+    try {
+        annonces = JSON.parse(`{{ annonces_map_data|escapejs }}`);
+    } catch (e) {
+        console.error('Erreur lors de l\'analyse des données de la carte:', e);
+    }
+    console.log('Map annonces:', annonces);
+
+    // Initialize the map (centered on Casablanca by default)
+    const map = L.map('homeMap', {
+        zoomControl: true,
+        scrollWheelZoom: true,
+        dragging: true
+    }).setView([33.5731, -7.5898], 11);
+
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap',
+        errorTileUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg'
+    }).addTo(map);
+
+    // Add markers with custom icons
+    const customIcon = L.icon({
+        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
+        shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+        iconSize: [25, 41],
+        iconAnchor: [12, 41],
+        popupAnchor: [1, -34],
+        shadowSize: [41, 41]
+    });
+
+    // Add markers
+    if (Array.isArray(annonces) && annonces.length > 0) {
+        annonces.forEach(function(annonce) {
+            if (annonce.latitude && annonce.longitude) {
+                var marker = L.marker([annonce.latitude, annonce.longitude], {icon: customIcon}).addTo(map);
+                marker.bindPopup(
+                    '<div style="min-width: 200px;">' +
+                    '<h6 style="margin-bottom: 8px; font-weight: 600;">' + annonce.titre + '</h6>' +
+                    '<p style="margin-bottom: 4px;"><i class="bi bi-geo-alt"></i> ' + annonce.ville + '</p>' +
+                    '<p style="margin-bottom: 0;"><i class="bi bi-cash-coin"></i> ' + annonce.prix + ' DH</p>' +
+                    '</div>'
+                );
+            }
+        });
+        // Fit map bounds to show all markers
+        const bounds = L.latLngBounds(annonces
+            .filter(a => a.latitude && a.longitude)
+            .map(a => [a.latitude, a.longitude]));
+        map.fitBounds(bounds, { padding: [50, 50] });
+    } else {
+        // No annonces, keep default view
+    }
+});
+</script>
+{% endblock %}

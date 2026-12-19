@@ -1,0 +1,452 @@
+{% extends 'base_generic.html' %}
+{% load static %}
+
+{% block title %}{{ annonce.titre }}{% endblock %}
+
+{% block extra_css %}
+<style>
+.chat-card {
+    border-radius: 8px;
+    overflow: hidden;
+    max-height: 500px; /* Adjust as needed */
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+.message-container {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.message-sent {
+    justify-content: flex-end;
+}
+
+.message-received {
+    justify-content: flex-start;
+}
+
+.message-content {
+    max-width: 70%;
+    padding: 8px 12px;
+    border-radius: 18px;
+    word-wrap: break-word;
+}
+
+.message-sent .message-content {
+    background-color: #007bff;
+    color: white;
+}
+
+.message-received .message-content {
+    background-color: #e9ecef;
+    color: #212529;
+}
+
+.message-time {
+    font-size: 0.75em;
+    color: #6c757d;
+    margin-top: 4px;
+    text-align: right;
+}
+
+.message-received .message-time {
+    text-align: left;
+}
+
+.chat-input-form {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    background-color: #fff;
+}
+
+.comment-box textarea {
+    width: 100%;
+    min-height: 100px;
+    border: 2px solid #3498db;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 1.1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    resize: vertical;
+    background: #f8faff;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.05);
+}
+
+.comment-box textarea:focus {
+    border-color: #2176bd;
+    outline: none;
+    box-shadow: 0 0 0 2px #aee1fa;
+}
+
+.comment-box label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2176bd;
+    display: block;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+{% with default_img="https://th.bing.com/th/id/OIP.ExZ6gz7Wuzao-o0tDvKwFgHaHa?rs=1&pid=ImgDetMain" %}
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Colonne de gauche: carousel et informations -->
+        <div class="col-md-8">
+            <div class="card mb-4">
+                {% if images %}
+                    <div id="annonceCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            {% for url in images %}
+                                <div class="carousel-item{% if forloop.first %} active{% endif %}">
+                                    <img
+                                        src="{{ url|default:default_img }}"
+                                        onerror="this.onerror=null;this.src='{{ default_img }}';"
+                                        class="d-block w-100"
+                                        style="object-fit:cover; height:100%;"
+                                        alt="{{ annonce.titre }} (image {{ forloop.counter }})"
+                                    >
+                                </div>
+                            {% endfor %}
+                        </div>
+                        {% if images|length > 1 %}
+                            <button class="carousel-control-prev" type="button" data-bs-target="#annonceCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                                <span class="visually-hidden">Précédent</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#annonceCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                                <span class="visually-hidden">Suivant</span>
+                            </button>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <img
+                        src="{{ default_img }}"
+                        class="d-block w-100 bg-light"
+                        style="object-fit:cover; height:400px;"
+                        alt="Image par défaut"
+                    >
+                {% endif %}
+
+                <div class="card-body">
+                    <h1 class="card-title">{{ annonce.titre }}</h1>
+                    {% if is_proprietaire %}
+                        <div class="mb-3">
+                            <a href="{% url 'rental:edit_annonce' annonce.id %}" class="btn btn-sm btn-outline-primary me-2">
+                                <i class="fas fa-edit"></i> Modifier
+                            </a>
+                            <a href="{% url 'rental:delete_annonce' annonce.id %}" class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </a>
+                        </div>
+                    {% endif %}
+                    <h3 class="text-primary">
+                        {% if annonce.prix %}
+                            {{ annonce.prix }} DH
+                        {% else %}
+                            Non renseigné
+                        {% endif %}
+                    </h3>
+                    <p class="card-text">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ annonce.adresse }}{% if annonce.adresse and annonce.ville %}, {% endif %}{{ annonce.ville }}
+                    </p>
+                    <hr>
+                    <h4>Description</h4>
+                    <p class="card-text">{{ annonce.description }}</p>
+                    {% if annonce.url_annonce %}
+                        <p>
+                            <a href="{{ annonce.url_annonce }}" target="_blank" class="btn btn-outline-primary">
+                                <i class="fas fa-external-link-alt"></i> Voir l'annonce externe
+                            </a>
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if is_locataire %}
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4>Intéressé(e) par ce bien ?</h4>
+                        <a href="{% url 'rental:postuler_annonce' annonce.id %}" class="btn btn-success">
+                            Postuler pour ce logement
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Colonne de droite: détails -->
+        <div class="col-md-4">
+            <!-- Caractéristiques -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Caractéristiques</h4>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Type de bien</span>
+                            <span class="fw-bold">{{ annonce.type_bien }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Surface</span>
+                            <span class="fw-bold">{{ annonce.surface }} m²</span>
+                        </li>
+                        {% if annonce.chambres %}
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Chambres</span>
+                                <span class="fw-bold">{{ annonce.chambres }}</span>
+                            </li>
+                        {% endif %}
+                        {% if annonce.salles_bain %}
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Salles de bain</span>
+                                <span class="fw-bold">{{ annonce.salles_bain }}</span>
+                            </li>
+                        {% endif %}
+                        {% if annonce.etage is not None %}
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Étage</span>
+                                <span class="fw-bold">{{ annonce.etage }}</span>
+                            </li>
+                        {% endif %}
+                        {% if annonce.secteur %}
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Secteur</span>
+                                <span class="fw-bold">{{ annonce.secteur }}</span>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Équipements -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Équipements</h4>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        {% for eq in equipment_list %}
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success"></i> {{ eq }}
+                            </li>
+                        {% empty %}
+                            <li>Aucun équipement renseigné.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Informations supplémentaires -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Informations</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>Date de publication :</strong> {{ annonce.date_creation|date:"d/m/Y" }}</p>
+                </div>
+            </div>
+
+            <!-- Owner Info Card (moved from left column) -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Informations sur le propriétaire</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text"><strong>Nom:</strong> {{ annonce.proprietaire.username }}</p>
+                    <p class="card-text"><strong>Email:</strong> {{ annonce.proprietaire.email }}</p>
+                    <!-- Add more owner details if available in your User model -->
+                </div>
+            </div>
+
+            <!-- Chat Box -->
+            {% if user.is_authenticated and user != annonce.proprietaire %}
+            <div class="card chat-card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Discuter avec le propriétaire</h5>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    {% for message in chat_messages %}
+                        <div class="message-container {% if message.sender == request.user %}message-sent{% else %}message-received{% endif %}">
+                            <div class="message-content">
+                                {{ message.text }}
+                                <div class="message-time">{{ message.created|date:"H:i" }}</div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="chat-input-form">
+                    <form id="chat-form" method="post" action="{% url 'rental:annonce_detail' annonce.pk %}">
+                        {% csrf_token %}
+                        <div class="input-group">
+                            <input type="text" name="chat_message" class="form-control" placeholder="Écrire un message..." required>
+                            <button type="submit" class="btn btn-primary">Envoyer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+    <div class="card my-4">
+        <div class="card-header bg-primary text-white">
+            <h4>
+                Évaluation de l'annonce
+                <span class="badge bg-warning">{{ avg_rating|floatformat:1 }} ★</span>
+                ({{ annonce.evaluations.count }} avis)
+            </h4>
+        </div>
+        <div class="card-body">
+            <!-- Formulaire d'ajout -->
+            {% if user.is_authenticated and user != annonce.proprietaire %}
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ rating_form.note.id_for_label }}">Votre évaluation :</label>
+                        {{ rating_form.note }}
+                    </div>
+                    <button type="submit" name="rating" class="btn btn-success">
+                        <i class="fas fa-star"></i> Envoyer l'évaluation
+                    </button>
+                </form>
+            {% endif %}
+
+            <!-- Liste des évaluations -->
+            <div class="mt-4">
+                {% for eval in annonce.evaluations.all %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h5 class="mb-0">
+                                        {{ eval.utilisateur.username }}
+                                        <span class="text-warning">{{ eval.note }} ★</span>
+                                    </h5>
+                                    {% if eval.commentaire %}
+                                        <p class="mt-2 mb-0">{{ eval.commentaire }}</p>
+                                    {% endif %}
+                                </div>
+                                <small class="text-muted">{{ eval.date_creation|timesince }}</small>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-muted">Aucune évaluation pour le moment</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="card my-4">
+        <div class="card-header bg-primary text-white">
+            <h4>Commentaires ({{ annonce.commentaires.count }})</h4>
+        </div>
+        <div class="card-body">
+            <!-- Formulaire d'ajout -->
+            {% if user.is_authenticated and user != annonce.proprietaire %}
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3 comment-box">
+                        <label for="{{ comment_form.contenu.id_for_label }}">Votre commentaire :</label>
+                        {{ comment_form.contenu.as_widget|safe }}
+                    </div>
+                    <button type="submit" name="comment" class="btn btn-primary">
+                        <i class="fas fa-comment"></i> Publier le commentaire
+                    </button>
+                </form>
+            {% endif %}
+
+            <!-- Liste des commentaires -->
+            <div class="mt-4">
+                {% for comment in annonce.commentaires.all %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">{{ comment.utilisateur.username }}</h5>
+                                <small class="text-muted">{{ comment.date_creation|timesince }}</small>
+                            </div>
+                            <p class="mt-2 mb-0">{{ comment.contenu }}</p>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-muted">Aucun commentaire pour le moment</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endwith %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function scrollToBottom(elementId) {
+        const element = document.getElementById(elementId);
+        if (element) {
+            element.scrollTop = element.scrollHeight;
+        }
+    }
+
+    // Scroll chat messages to bottom on load
+    document.addEventListener('DOMContentLoaded', () => {
+        scrollToBottom('chat-messages');
+    });
+
+    // Handle chat form submission
+    document.getElementById('chat-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const form = this;
+        const messageInput = form.querySelector('input[name="chat_message"]');
+        const messageText = messageInput.value.trim();
+
+        if (messageText) {
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    messageInput.value = ''; // Clear input
+                    const chatMessagesDiv = document.getElementById('chat-messages');
+
+                    // Create new message element
+                    const newMessageDiv = document.createElement('div');
+                    newMessageDiv.className = 'message-container message-sent';
+                    newMessageDiv.innerHTML = `
+                        <div class="message-content">
+                            ${data.message}
+                            <div class="message-time">${new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute:'2-digit'})}</div>
+                        </div>
+                    `;
+                    chatMessagesDiv.appendChild(newMessageDiv);
+                    scrollToBottom('chat-messages'); // Scroll to new message
+                } else if (data.status === 'error') {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error sending message:', error);
+                alert('Erreur lors de l\'envoi du message.');
+            });
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,88 @@
+
+{# templates/annonces_list.html #}
+{% extends 'base_generic.html' %}
+{% block title %}Liste des annonces{% endblock %}
+{% load static%}
+{% block content %}
+<head>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+  <h1 class="mb-4">Mes annonces</h1>
+  {% if annonces %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      {% for annonce in annonces %}
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            {# -- Galerie d’images -- #}
+            {% if annonce.images %}
+              <div id="carousel-{{ forloop.counter }}" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                  {% for img in annonce.images %}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                      <img src="{{ img }}" class="d-block w-100" style="height:200px; object-fit:cover;" alt="{{ annonce.titre }}">
+                    </div>
+                  {% endfor %}
+                </div>
+                {% if annonce.images|length > 1 %}
+                  <button class="carousel-control-prev" type="button" data-bs-target="#carousel-{{ forloop.counter }}" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                  </button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#carousel-{{ forloop.counter }}" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                  </button>
+                {% endif %}
+              </div>
+            {% else %}
+              <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height:200px;">
+                Pas d’image
+              </div>
+            {% endif %}
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title font_small_title">{{ annonce.titre }}</h5>
+              <p class="card-text text-truncate" style="--bs-text-truncate-lines: 3;">
+                {{ annonce.description }}
+              </p>
+              <ul class="list-unstyled mb-3">
+                <li>
+                  <i class="bi bi-cash-stack me-1"></i>
+                  <strong class="font_small_title">Prix :</strong>
+                  {% if annonce.prix %}
+                    {{ annonce.prix }} DH
+                  {% else %}
+                    Non renseigné
+                  {% endif %}
+                </li>
+                
+                <li><i class="bi bi-geo-alt me-1"></i><strong class="font_small_title">Adresse :</strong> {{ annonce.adresse }}</li>
+                <li><i class="bi bi-person me-1 "></i><strong class="font_small_title">Propriétaire :</strong> {{ annonce.proprietaire.username }}</li>
+              </ul>
+              <!-- Dans la card-body de chaque annonce, juste avant la fermeture du div.card-body -->
+
+<!-- Chercher le lien "Voir le détail" et modifier le bloc comme ceci -->
+<div class="mt-auto d-flex justify-content-between">
+  <a href="{% url 'rental:annonce_detail' annonce.id %}"
+     class="btn btn-primary">
+    Voir le détail
+  </a>
+  
+  {% if user == annonce.proprietaire %}
+  <div>
+    <a href="{% url 'rental:edit_annonce' annonce.id %}" class="btn btn-sm btn-outline-primary me-1">
+      <i class="bi bi-pencil"></i>
+    </a>
+    <a href="{% url 'rental:delete_annonce' annonce.id %}" class="btn btn-sm btn-outline-danger">
+      <i class="bi bi-trash"></i>
+    </a>
+  </div>
+  {% endif %}
+</div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">Aucune annonce disponible pour le moment.</p>
+  {% endif %}
+{% endblock %}

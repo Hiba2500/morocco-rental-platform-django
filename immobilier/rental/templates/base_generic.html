@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Location Immobilière{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-light">
+
+    {% if messages %}
+        <div class="container mt-3">
+            {% for msg in messages %}
+                <div class="alert alert-{{ msg.tags }} alert-dismissible fade show">
+                    {{ msg }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block navbar %}
+    <nav class="navbar navbar-expand-lg navbar-white navbarcssShadow sticky-top rounded navvh">
+        <div class="container">
+            <!-- Logo -->
+            <div class="d-flex align-items-center" style="margin-left: -45px;">
+                <a href="{% url 'rental:home' %}">
+                    <img src="{% static 'image/logo.png' %}" alt="Logo" width="100" height="75">
+                </a>
+            </div>
+
+            <!-- Navigation -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-4">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'rental:home' %}">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'rental:about' %}">Qui sommes-nous ?</a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav ms-auto align-items-center">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item me-3">
+                            <a class="nav-link position-relative" href="{% url 'rental:notifications' %}">
+                                🔔 Notifications
+                                {% if unread_count %}
+                                    <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">
+                                        {{ unread_count }}
+                                    </span>
+                                {% endif %}
+                            </a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle"></i> {{ user.username }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end p-1" aria-labelledby="accountDropdown">
+                                <li><a class="dropdown-item" href="{% url 'rental:profile' %}">👤 Mon profil</a></li>
+                                <li><a class="dropdown-item" href="{% url 'rental:create_annonce' %}">📢 Créer une annonce</a></li>
+                                <li><a class="dropdown-item" href="{% url 'rental:annonces_list' %}">🗒 Mes annonces</a></li>
+                                <li><a class="dropdown-item" href="{% url 'rental:profile_edit' %}">✏ Modifier mes infos</a></li>
+                                <li><a class="dropdown-item" href="{% url 'rental:mes_reclamations' %}">⚠ Mes réclamations</a></li>
+                                {% if is_proprietaire %}
+                                    <li>
+                                        <a class="dropdown-item position-relative" href="{% url 'rental:chat_list' %}">
+                                            💬 Mes discussions
+                                            {% if unread_messages_count %}
+                                                <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">
+                                                    {{ unread_messages_count }}
+                                                </span>
+                                            {% endif %}
+                                        </a>
+                                    </li>
+                                {% endif %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form method="post" action="{% url 'rental:logout' %}" class="m-0">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item text-danger ared">🚪 Déconnexion</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item me-2">
+                            <a class="btn btn-outline-primary btn-sm" href="{% url 'rental:login' %}">Connexion</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-primary btn-sm" href="{% url 'rental:signup' %}">Inscription</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+    {% endblock %}
+
+    <main class="container mainvh">
+       <div class="bar"></div>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="text-center py-4 mt-5 border-top footercss">
+        &copy; 2025 Location Immobilière
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

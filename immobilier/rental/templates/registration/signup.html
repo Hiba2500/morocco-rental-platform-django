@@ -1,0 +1,27 @@
+{% extends 'base_generic.html' %}
+{% load static%}
+{% block content %}
+<head>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<div class="cssCenter">
+  <h2>Inscription</h2>
+  <form method="post" action="{% url 'rental:signup' %}" class="cssform">
+    {% csrf_token %}
+    {% if form.errors %}
+      <ul class="errors" style="color: red;">
+        {% for field in form %}
+          {% for error in field.errors %}
+            <li><strong>{{ field.label }} :</strong> {{ error }}</li>
+          {% endfor %}
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {{ form.as_p }}
+    <button type="submit">S'inscrire</button>
+  </form>
+</div>
+{% endblock %}

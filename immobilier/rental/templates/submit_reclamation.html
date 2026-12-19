@@ -1,0 +1,17 @@
+<!--  -->
+<!-- templates/reclamations/submit_reclamation.html -->
+{% extends 'base_generic.html' %}
+{% load static%}
+
+{% block content %}
+<head>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+  <h2>Soumettre une réclamation</h2>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Soumettre</button>
+  </form>
+{% endblock %}
